@@ -1,0 +1,25 @@
+# AGENTS.md
+
+## Projeto
+
+Implementação do [TabNews](https://tabnews.com.br) para o [curso.dev](https://curso.dev), desenvolvida com agentes de IA.
+
+## Stack
+
+- Next.js (App Router, Turbopack)
+- React
+- JavaScript puro (sem TypeScript)
+- CSS global, sem frameworks de estilo
+
+## Comandos
+
+- `npm install` — instala as dependências
+- `npm run dev` — servidor de desenvolvimento em http://localhost:3000
+- `npm run build` — build de produção
+- `npm start` — serve o build de produção
+
+## Convenções
+
+- Manter o código mínimo e seguir as convenções modernas do Next.js (App Router).
+- Versões das dependências fixadas de forma exata no `package.json`.
+- Textos da interface e mensagens de commit em português.
