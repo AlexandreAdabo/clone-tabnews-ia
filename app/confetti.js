@@ -1,12 +1,20 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import ReactConfetti from "react-confetti";
+
+const ReactConfetti = dynamic(() => import("react-confetti"), { ssr: false });
 
 export default function Confetti() {
   const [size, setSize] = useState(null);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDone(true);
+      return;
+    }
+
     function updateSize() {
       setSize({ width: window.innerWidth, height: window.innerHeight });
     }
@@ -15,7 +23,7 @@ export default function Confetti() {
     return () => window.removeEventListener("resize", updateSize);
   }, []);
 
-  if (!size) return null;
+  if (!size || done) return null;
 
   return (
     <ReactConfetti
@@ -23,6 +31,7 @@ export default function Confetti() {
       height={size.height}
       recycle={false}
       numberOfPieces={500}
+      onConfettiComplete={() => setDone(true)}
     />
   );
 }
