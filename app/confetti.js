@@ -1,34 +1,47 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 const ReactConfetti = dynamic(() => import("react-confetti"), { ssr: false });
 
+function subscribeToResize(callback) {
+  window.addEventListener("resize", callback);
+  return () => window.removeEventListener("resize", callback);
+}
+
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(callback) {
+  const media = window.matchMedia(reducedMotionQuery);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
 export default function Confetti() {
-  const [size, setSize] = useState(null);
   const [done, setDone] = useState(false);
+  const width = useSyncExternalStore(
+    subscribeToResize,
+    () => window.innerWidth,
+    () => null,
+  );
+  const height = useSyncExternalStore(
+    subscribeToResize,
+    () => window.innerHeight,
+    () => null,
+  );
+  const reducedMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    () => window.matchMedia(reducedMotionQuery).matches,
+    () => true,
+  );
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDone(true);
-      return;
-    }
-
-    function updateSize() {
-      setSize({ width: window.innerWidth, height: window.innerHeight });
-    }
-    updateSize();
-    window.addEventListener("resize", updateSize);
-    return () => window.removeEventListener("resize", updateSize);
-  }, []);
-
-  if (!size || done) return null;
+  if (width === null || reducedMotion || done) return null;
 
   return (
     <ReactConfetti
-      width={size.width}
-      height={size.height}
+      width={width}
+      height={height}
       recycle={false}
       numberOfPieces={500}
       onConfettiComplete={() => setDone(true)}

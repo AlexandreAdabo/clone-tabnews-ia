@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 const options = [
   { value: "light", label: "Claro" },
@@ -8,24 +8,36 @@ const options = [
   { value: "system", label: "Sistema" },
 ];
 
-export default function ThemeToggle() {
-  const [theme, setTheme] = useState(null);
+function subscribe(callback) {
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  return () => observer.disconnect();
+}
 
-  useEffect(() => {
-    setTheme(document.documentElement.dataset.theme || "system");
-  }, []);
+function getSnapshot() {
+  return document.documentElement.dataset.theme || "system";
+}
 
-  function changeTheme(value) {
-    setTheme(value);
-    if (value === "system") {
-      delete document.documentElement.dataset.theme;
-    } else {
-      document.documentElement.dataset.theme = value;
-    }
-    try {
-      localStorage.setItem("theme", value);
-    } catch {}
+function getServerSnapshot() {
+  return null;
+}
+
+function changeTheme(value) {
+  if (value === "system") {
+    delete document.documentElement.dataset.theme;
+  } else {
+    document.documentElement.dataset.theme = value;
   }
+  try {
+    localStorage.setItem("theme", value);
+  } catch {}
+}
+
+export default function ThemeToggle() {
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   return (
     <div className="theme-toggle" role="group" aria-label="Tema">
