@@ -25,6 +25,8 @@ async function waitForServer(server, timeout = 30_000) {
 }
 
 export default async function setup({ provide }) {
+  process.loadEnvFile(".env.development");
+
   const server = spawn(
     process.execPath,
     [require.resolve("next/dist/bin/next"), "start", "--port", String(port)],
