@@ -18,8 +18,4 @@ describe("GET /api/v1/status", () => {
       opened_connections: 1,
     });
   });
-
-  test("responde sem erro", async () => {
-    await fetch(`${baseUrl}/api/v1/status`);
-  });
 });
