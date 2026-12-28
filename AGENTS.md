@@ -31,3 +31,4 @@ Implementação do [TabNews](https://tabnews.com.br) para o [curso.dev](https://
 - Versões das dependências fixadas de forma exata no `package.json`.
 - Textos da interface e mensagens de commit em português.
 - Toda rota precisa de um teste E2E em `tests/`, que faz requisições ao servidor de verdade, ligado ao banco de verdade (sem mocks).
+- Seguir o GitHub Flow: toda mudança nasce em uma branch criada a partir da `main` atualizada (`git switch main && git pull`), vai para a `main` por meio de um pull request e, depois do merge, a branch é apagada tanto localmente quanto no remoto.
