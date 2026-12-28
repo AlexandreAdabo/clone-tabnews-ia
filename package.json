@@ -1,5 +1,8 @@
 {
   "private": true,
+  "engines": {
+    "node": "26"
+  },
   "scripts": {
     "dev": "next dev",
     "services:up": "docker compose -f infra/compose.yaml up -d --wait",
