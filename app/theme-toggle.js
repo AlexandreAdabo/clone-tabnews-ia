@@ -33,7 +33,9 @@ function changeTheme(value) {
   }
   try {
     localStorage.setItem("theme", value);
-  } catch {}
+  } catch {
+    // Sem acesso ao localStorage (ex.: modo privado): o tema só não fica salvo.
+  }
 }
 
 export default function ThemeToggle() {
